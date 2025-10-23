@@ -330,8 +330,12 @@ struct VirtualDevice
 	VirtualDevice(std::string instance, std::string name)
 		: instance(widen(instance))
 		, name(widen(name))
-		, config({ 1 })
-	{}
+	{
+		config = {};
+		config.deviceCount = 1;
+		config.blockSize = 65536;
+		config.maxTransferSize = 131072;
+	}
 
 	~VirtualDevice()
 	{
@@ -763,7 +767,7 @@ select
 	HRESULT hrPipe = pipeResult.get();
 	if (!SUCCEEDED(hrPipe)) {
 		if (!hr) {
-			hr = hrAdo;
+		 hr = hrAdo;
 		}
 	}
 
